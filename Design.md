@@ -6,37 +6,39 @@ Felhasználási szcenáriók - Gábor:
 
 A feltöltött CAFF-nak neve van, ami alapján lehet keresni.
 
-Biztonsági követelmények és célok - Attila
+# Biztonsági követelmények és célok
+
+A biztonsági követelményeket a CIA és AAA betűszavak elemei mentén vizsgáltuk meg, és soroltuk fel. A rendszerben felhasználónak nevezünk mindenkit, aki a rendszerrel interaktálni tud, akár be van jelentkezve, akár nem.
 
 - Confidentiality:
-    - Felhasználó összes CAFF-ot láthatja
-    - Felhasználó összes kommentet láthatja
-    - Felhasználó látja azt, hogy egy CAFF-ot ki töltötte fel
+    - A felhasználó az összes CAFF-ot láthatja, bejelentkezéstől függetlenül.
+    - A felhasználó egy adott CAFF feltöltésnél az összes kommentet láthatja, azok létrehozójának nevével együtt.
+    - A felhasználó egy adott CAFF feltöltésnél láthatja a fájl feltöltőjének a nevét.
 - Integrity:
-    - Felhasználó csak a saját nevében tölthet fel CAFF-ot
-    - Felhasználó csak a saját nevében kommentelhet
-    - Csak adminisztrátor törölhet megjegyzést
-    - Csak adminisztrátor módosíthat / törölhet CAFF-ot
+    - A felhasználó csak a saját nevében tölthet fel CAFF fájlokat.
+    - A felhasználó csak a saját nevében írhat kommenteket.
+    - Csak adminisztrátor törölhet megjegyzést.
+    - Csak adminisztrátor módosíthat, illetve törölhet CAFF-ot.
 - Elérhetőség:
-    - Bármikor fel lehet tölteni CAFF-okat
-    - Bármikor lehet feltöltött fájlokhoz megjegyzést fűzni
-    - A rendszer az admin számára mindig elérhető kell legyen (akár fizikailag).
+    - Bármikor fel lehet tölteni CAFF fájlokat.
+    - Bármikor lehet feltöltött fájlokhoz megjegyzést fűzni.
+    - Az adminisztrációk számára a rendszer mindig elérhető kell legyen. Ez megvalósulhat akár fizikailag is, hogy hozzáférnek a szervert futtató géphez.
 
 - Authentikáció
-    - Felhasználók csak bejelentkezés után érhetnek el bizonyos funkciókat.
-    - Bárki hozhat létre felhasználói fiókot.
-    - Az adminisztátor fiókok a rendszer létrejöttekor, vagy fizikai hozzáféréssel módosíthatóak.
+    - A felhasználó bizonyos funkciókat csak bejelentkezés után érhet el, ezen funkciók az authorizációnál vannak részletezve.
+    - Felhasználói fiókot bármelyik felhasználó létrehozhat.
+    - Adminisztátori fiókot a szerverhez való fizikai hozzáféréssel lehet csak létrehozni.
 - Authorizáció
-    - Felhasználók csak bejelentkezés után tölthetnek fel fájlt, és kommentelhetnek.
-    - Felhasználók bejelentkezés nélkül is tölthetnek le és kereshetnek a fájlok között.
-    - Adminisztrátorok csak bejelentkezés után tudnak adatokat módosítani és törölni.
+    - A felhasználó csak bejelentkezés után tölthet fel fájlt, és kommentelhet.
+    - A felhasználó bejelentkezés nélkül is tölthet le fájlt, illetve kereshet a CAFF-ok között.
+    - Az adminisztrátorok csak bejelentkezés után tudnak adatokat módosítani és törölni.
 - Auditálás
-    - Felhasználók tevékenységét naplózni kell.
-    - Az adminok tevékenységét is naplózni kell.
+    - A felhasználók tevékenységét naplózni kell.
+    - Az adminisztátorok tevékenységét is naplózni kell.
+    - A naplót távolról nem lehet módosítani. A fizikai hozzáféréssel jelen projektben nem foglalkozunk - ha valaki a szervernél hozzáfér a fájlrendszerhez, a naplót bármikor át tudja írni.
 
-A k ̈ovetelm ́enyek ismeret ́eben meghat ́arozhatjuk a megval ́os ́ıtand ́o biztons ́agi c ́elokat. Ilyen
-c ́el p ́eld ́aul a biztons ́agos adatt ́arol ́as, a napl ́oz ́as, a szerepk ̈or alap ́u hozz ́af ́er ́es-v ́edelem,
-valamint a felhaszn ́al ́oi fi ́okok menedzsmentje.
+
+A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat. Ilyen cél például a biztonságos adattárolás, a naplózás, a szerepkör alapú hozzáférés védelem (esetünkben bejelentkezés nélküli felhasználó, bejelentkezett felhasználó, valamint adminisztrátor), valamint a felhasználói fiókok menedzsmentje.
 
 Threat assessment - Bálint
 
