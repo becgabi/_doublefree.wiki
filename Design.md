@@ -45,7 +45,7 @@ A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági
 ## Asset-ek megállapítása
 
 * **Fizikai asset**:
-A rendszer üzemeltetéséhez szükség van fizikai hardware-re, melyen a **adatfolyam diagram ábra** szoftver- és adatbázis elemei futnak. Szükségesek továbbá a felhasználókkal való kapcsolat kiépítéséhez hálózati eszközök (HTTP protokollt továbbító TCP/IP protokoll stack-kel rendelkező eszközök). Valós rendszer esetében ezek egy dedikált rendszeren vagy felhőben futnának. Az előbbinek a fizikai védelmét is biztosítani kéne, míg az utóbbi esetben ezt a felelősséget a felhő szolgáltatóra hárítjuk. Az általunk készített rendszer esetén a rendszerkomponensek egy felhasználói számítógépen fognak futni, a hálózati kommunikációt pedig LAN hálózat fogja biztosítani, melyen tőlünk független komponensek is lesznek feltehetőleg. Bár a fizikai asset-ek kritikusak is lehetnek a rendszer szempontjából, a rendszer prototípus jellege miatt a fizikai asset-ek védelmével a továbbiakban nem foglalkozunk, elfogadjuk annak a kockázatát, hogy ezekben a komponensekben hiba alakulhat ki, azokat fizikai támadás érheti. **Ez ide vagy inkább a threat assessment-hez?**
+A rendszer üzemeltetéséhez szükség van fizikai hardware-re, melyen a **adatfolyam diagram ábra** szoftver- és adatbázis elemei futnak. Szükségesek továbbá a felhasználókkal való kapcsolat kiépítéséhez hálózati eszközök (HTTP protokollt továbbító TCP/IP protokoll stack-kel rendelkező eszközök). Valós rendszer esetében ezek egy dedikált rendszeren vagy felhőben futnának. Az előbbinek a fizikai védelmét is biztosítani kéne, míg az utóbbi esetben ezt a felelősséget a felhő szolgáltatóra hárítjuk. Az általunk készített rendszer esetén a rendszerkomponensek egy felhasználói számítógépen fognak futni, a hálózati kommunikációt pedig LAN hálózat fogja biztosítani, melyen tőlünk független komponensek is lesznek feltehetőleg. Bár a fizikai asset-ek kritikusak is lehetnek a rendszer szempontjából, a rendszer prototípus jellege miatt a fizikai asset-ek védelmével a továbbiakban nem foglalkozunk, elfogadjuk annak a kockázatát, hogy ezekben a komponensekben hiba alakulhat ki, azokat fizikai támadás érheti. **Ez ide vagy inkább a threat assessment-hez?** ==> /// threat-ekhez ///
 
 * **Emberi asset**:
 A use-case diagramok alapján a *Felhasználót* valamint az *Adminisztrátort*, mint speciális *Felhasználót* tudjuk emberi asset-ként azonosítani.
@@ -54,10 +54,8 @@ A use-case diagramok alapján a *Felhasználót* valamint az *Adminisztrátort*,
 A logikai asset-ek megállapításához a biztonsági követelmények figyelembevételével iteratívan vizsgáltuk a rendszer egyes use-case-eit, valamint a hozzájuk szükséges adatfolyamot. A Felhasználók kétfajta szinten tudnak kapcsolatba lépni a rendszerrel.
   * Bejelentkezés nélkül CAFF fájlokat tudnak megtekinteni, keresni, letölteni. Logikai asset-nek számítanak a CAFF fájlok, hogy a felhasználók ezeket eredeti, támadás által nem módosított állapotukban meg tudják tekinteni. Az előnézet, letöltés, keresés funkciókat a **Webszerver komponens** a **CAFF-kezelő komponenssel** közösen tölti be.
   * A többi funkció (megjegyzés írása, CAFF feltöltése) bejelentkezéshez kötött. Az első bejelentkezést regisztráció előzi meg, melyet a Webszerver a **Felhasználói adatkezelővel** bonyolít le. A regisztráció során felhasználói adatok keletkeznek, melyeket az *Adminisztrátor* később törölhet. Ezen funkciókra külön logikai komponensek szükségesek. A Webszerver kéréssel fordul az Autentikációs komponens felé, mely a Felhasználói adatkezelővel együttműködve végzi a felhasználó bejelentkeztetését. A Felhasználói adatkezelő a **Felhasználói adatok adatbázisából** való olvasással azonosítja a felhasználót, illetve ezen végez írási (módosító) műveleteket új felhasználó regisztrációjához, illetve törléséhez.
-  * Az Adminisztrátor olyan speciális felhasználó, mely külön jogosultsági körrel rendelkezik. Így logikailag szükség van egy **Hozzáférésvédelmi komponensre** is. Ez a komponens együttműködik a Felhasználói adatkezelővel (*Felhasználó törlése* funkció) és a CAFF-kezelővel (*CAFF névmódosítás*, *Megjegyzés törlés*, *CAFF törlés* funkciók). Utóbbi 2 kéréseket intéz a Hozzáférésvédelmi komponenshez, hogy az adott tevékenység engedélyezhető-e. 
-  * **Minden felhasználó minden tevékenységét naplózni kell az Auditálási követelmények miatt, így egy Auditálási komponensre, és az ez által kezelt naplófájlra is logikai asset-ként kell tekintenünk.**
-
-** ADMIN is legyen rajta az adatfolyam diagramon!!**
+  * Az Adminisztrátor olyan speciális felhasználó, mely külön jogosultsági körrel rendelkezik. Így logikailag szükség van egy **Hozzáférésvédelmi komponensre** is. Ez a komponens együttműködik a Felhasználói adatkezelővel (*Felhasználó törlése* funkció) és a CAFF-kezelővel (*CAFF névmódosítás*, *Megjegyzés törlés*, *CAFF törlés* funkciók). Utóbbi 2 kéréseket intéz a Hozzáférésvédelmi komponenshez, hogy az adott tevékenység engedélyezhető-e. A Hozzáférésvédelmi komponens az aktuális felhasználó jogosultsági körét a Felhasználói adatkezelőtől kérdezi le.
+  * **Minden felhasználó minden tevékenységét naplózni kell az Auditálási követelmények miatt, így egy Auditálási komponensre, és az ez által kezelt naplófájlra is logikai asset-ként kell tekintenünk.** ==> ///ez csak mondatként///
 
 
 
@@ -66,7 +64,8 @@ Rendszer adatfolyam ábrája:
 
 < 4. ábra 1:1-ben, csak tárgyak helyett CAFF-ok vannak, és az idő itt nem kell - Gábor >
 
-< egyes komponensek leírása pár mondatban >  ==> **Már megtörtént**
+< egyes komponensek leírása pár mondatban >  ==> **Már megtörtént feljebb**
+/// Piros vonalak ///
 
 ## Támadó modell kidolgozása és ezek kezelése
 
@@ -113,7 +112,7 @@ Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevék�
     - --> más felhasználó munkamenetének eltérítése
     - --> authentikáció vagy authorizáció megkerülése
     - --> szerver oldali logika megakasztása --> DOS
-    - -->
+    - --> **valószínűség- és kárbecslés**
 - Rosszul formázott CAFF feltöltése
     - --> parancs injektálás, memóriakorrupció
     - --> szerver oldali működés eltérítése, hozzáférés a teljes rendszerhez
