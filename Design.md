@@ -68,28 +68,64 @@ Rendszer adatfolyam ábrája:
 
 < egyes komponensek leírása pár mondatban >  ==> **Már megtörtént**
 
-Támadó modell kidolgozása és ezek kezelése - Péter:
+## Támadó modell kidolgozása és ezek kezelése
+
+### Potenciális támadók
+
+- Script kiddie (alacsony tudású és türelmű, automatizált eszközök)
+    - Cél felhasználók némelyike
+    - Ismeretlenek/botnetek a tágabb internetről
+- Disgruntled employee
+    - Az adminisztrátor
+    - A szerver fizikai környezetéhez (jogosultan) hozzáférők => ő velük nem foglalkozunk
+- Resourceful attackers
+    - A rendszerben nem tervezünk számukra értékes adatot tárolni, így a támadás valószínűségét *alacsonynak* ítéljük.
+    - A tárolt adatok értékéhez mérten *alacsony kockázatot* jelentenek.
+
+Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevékénységével, vagy a felhasználóink (és a tágabb internet) alacsony erőfeszítésű támadásaival.
+
+### Abuse cases
 
 - Spoofing:
     - Felhasználó egy másik felhasználónak vagy adminisztrátornak adja ki magát.
     - Feltöltéskor / kommentnél más felhasználónak adja ki magát.
-    - A frontend megkerülésével küld kérést => kötelező authentikáció a backenden.
+    - => kötelező authentikáció minden bejelentkezett kérésnél, minden session véges élettartamú
 - Tampering:
+    - Más által feltöltött CAFF vagy komment módosítása (akár rosszindaltú tartalom injektálása).
+        - => minden kérés validálása, kötelező authorizáció a módosító műveletek előtt
     - Rosszándékú CAFF feltöltése => parser megfelelően hibát dob
-    - CAFF-ok módosítása
 - Repudiation:
     - Felhasználó le tudja tagadni, hogy valamilyen tevékenységet végzett => olyan logolási módszer, ami nem módosítható, még admin által sem.
 - Information disclosure:
-    - Titkos adat a felhasználók jelszava => a szerver sosem küldhet ki jelszót, az authentikációnál a kliens küldi el a szervernek az azonosításhoz szükséges adatokat, és a szerver egy azonosító JWT-t küld válaszul.
+    - Titkos adat a felhasználók jelszava
+        - Az adminisztrátor jelszava kiemelten fontos, mert a rendszerhez teljes hozzáférést tesz lehetővé.
+        - => a szerver sosem küldhet ki jelszót, az authentikációnál a kliens küldi el a szervernek az azonosításhoz szükséges adatokat, és a szerver egy azonosító JWT-t küld válaszul.
 - Denial of service:
     - A rendszer határán kívül van, nem foglalkozunk azzal, hogy esetleg célzott terheléses támadásnak leszünk kitéve.
-    - Size limitet szabunk a maximum CAFF méretre.
+    - Size limitet szabunk a maximum CAFF méretre, és a timeout-ot felhasználó által indított kérésekre. 
 - Elevation of privilege:
+    - Felhasználó megkerülheti a hozzáférés-szabályozást és adminisztrátor jogkörébe eső (vagy neki is tiltott) műveleteket végezhet.
+
+### Attack vectors
+
+- Rosszul formázott kérések küldése
+    - --> tartalom vagy időzítés rossz
+    - --> más felhasználó munkamenetének eltérítése
+    - --> authentikáció vagy authorizáció megkerülése
+    - --> szerver oldali logika megakasztása --> DOS
+    - -->
+- Rosszul formázott CAFF feltöltése
+    - --> parancs injektálás, memóriakorrupció
+    - --> szerver oldali működés eltérítése, hozzáférés a teljes rendszerhez
+    - --> valószínűség: *közepes*, okozott kár: *kritikus*
+- Rosszul formázott komment küldése
+    - --> XSS, session hijacking, credential theft
+    - --> valószínűség: *közepes*, okozott kár: *nagy*
 
 Az adminisztátor nem módosíthatja felhasználók kommentjeit vagy adatait. Ezt a backend megfelelő endpointjainak hiányával oldjuk meg, ezek a funkciók távolról nem elérhetőek.
 
 
-Architektúra tervek - ???
+# Architektúra tervek - ???
 
 < komponens diagram tök hasonló >
 
