@@ -156,20 +156,20 @@ Ebben a részben először az alap felhasználói use case-ekre mutatunk lehets�
 
 A rendszerben több funkció csak regisztráció, illetve bejelentkezés után érhető el. Ezen két folyamat lehetséges módja látható a következő kettő ábrán:
 
-![01 Regisztráció](https://user-images.githubusercontent.com/43002846/195826643-e86b6823-a44b-433f-bfe8-cea433e3e3b0.png)
-![02 Bejelentkezés](https://user-images.githubusercontent.com/43002846/195826764-7ea507a8-4dcd-42b1-8de9-be6f66ef2cfa.png)
+![Regisztráció](https://user-images.githubusercontent.com/43002846/195920686-07d81c7c-85cd-4ca7-a99f-829910ed70e8.png)
+![Bejelentkezés](https://user-images.githubusercontent.com/43002846/195920810-9fba36cd-a208-4002-9eb3-0ef00b12ece8.png)
 
 A CAFF-ok megtekintésére és böngészésére egészen sok lehetősége van a felhasználónak. Bejelentkezés nélkül elérhető például egy adott CAFF előnézetének és kommentjeinek megtekintése:
 
-![03 Előnézet](https://user-images.githubusercontent.com/43002846/195920159-73a63004-d918-4ef1-84bd-19e84d4c301e.png)
+![Előnézet](https://user-images.githubusercontent.com/43002846/195920961-139c2f7d-de86-4d96-aad5-49ecee0b6e3f.png)
 
-Egy adott CAFF letöltése:
+**Egy adott CAFF letöltése**:
 
 ![04 Letöltés](https://user-images.githubusercontent.com/43002846/195826857-a68a388c-0210-41d1-aa98-617e45dcc179.png)
 
 Illetve a CAFF-ok közötti böngészés, illetve keresés:
 
-![05 Keresés](https://user-images.githubusercontent.com/43002846/195919879-b9963649-2be5-4ef0-b3ca-c2faa08a90ad.png)
+![Keresés](https://user-images.githubusercontent.com/43002846/195921131-47b9f2eb-c7ae-4cae-86b6-40f2b9728092.png)
 
 Ezeknél a funkcióknál, mivel a rendszerben állapotváltozás nem történik, illetve a felhasználónak be sem kell jelentkeznie, a kérések végbemenetele anonim felhasználó névvel kerül naplózásra.
 
@@ -177,16 +177,15 @@ Több funkció viszont csak bejelentkezés után érhető el, nagyrészt azért,
 
 Az egyszerűség kedvéért az alábbi ábrákon szimpla feltételként jelenítjük meg azt, hogy a felhasználó jelenleg authentikált-e, vagy sem. Nyilván az authentikáció a fentebb bemutatott módon tud megtörténni.
 
-![06 Feltöltés](https://user-images.githubusercontent.com/43002846/195826923-7c0d9dbe-70d9-4459-a484-34fd7cd0eae6.png)
-![07 Kommentelés](https://user-images.githubusercontent.com/43002846/195826940-67d19bee-9f10-43b2-a72c-f34a4272523e.png)
-
+![Feltöltés](https://user-images.githubusercontent.com/43002846/195921233-ddb472e9-37cd-4f52-abfe-4a5287a704fe.png)
+![Kommentelés](https://user-images.githubusercontent.com/43002846/195921434-a2cd0fbc-6835-4c27-815a-ee3ca191ab7c.png)
 
 A fenti funkciókon felül az adminisztrátor képes néhány egyéb cselekvésre, ezek láthatóak alább.
 
-![08 CAFF törlés](https://user-images.githubusercontent.com/43002846/195828621-f362cd67-bd76-426a-b7c3-56d8b1647be9.png)
-![09 CAFF módosítás](https://user-images.githubusercontent.com/43002846/195828627-41d079c6-c734-4ea2-85f7-92d083d65c99.png)
-![10 Komment törlés](https://user-images.githubusercontent.com/43002846/195828641-7d445f5c-ae92-4f4a-b57b-f359598c39f7.png)
-![11 Felhasználó törlés](https://user-images.githubusercontent.com/43002846/195828655-c0fd9f24-c8fb-4458-aeb8-8ec31b4649da.png)
+![CAFF törlés](https://user-images.githubusercontent.com/43002846/195921584-7a837e9f-480f-4ebb-a8b6-0c96d52a630d.png)
+![CAFF név módosítás](https://user-images.githubusercontent.com/43002846/195921697-b02f964b-a195-4e5c-b37d-d7e10f5bfe92.png)
+![Komment törlése](https://user-images.githubusercontent.com/43002846/195921835-76ac08ed-e311-48d4-a41f-862faa6a1c77.png)
+![Felhasználó törlése](https://user-images.githubusercontent.com/43002846/195921959-0aa2a50b-f7da-4c4a-bf04-0cca32ca63f0.png)
 
 
 
