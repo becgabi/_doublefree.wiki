@@ -30,7 +30,8 @@ A biztonsági követelményeket a CIA és AAA betűszavak elemei mentén vizsgá
     - Adminisztátori fiókot a szerverhez való fizikai hozzáféréssel lehet csak létrehozni.
 - Authorizáció
     - A felhasználó csak bejelentkezés után tölthet fel fájlt, és kommentelhet.
-    - A felhasználó bejelentkezés nélkül is tölthet le fájlt, illetve kereshet a CAFF-ok között.
+    - A felhasználó bejelentkezés nélkül kereshet a CAFF-ok között.
+    - A felhasználó csak bejelentkezés után fizethet, és tölthet le CAFF fájlokat.
     - Az adminisztrátorok csak bejelentkezés után tudnak adatokat módosítani és törölni.
 - Auditálás
     - A felhasználók tevékenységét naplózni kell.
@@ -52,7 +53,7 @@ A use-case diagramok alapján a *Felhasználót* valamint az *Adminisztrátort*,
 
 * **Logikai asset**:
 A logikai asset-ek megállapításához a biztonsági követelmények figyelembevételével iteratívan vizsgáltuk a rendszer egyes use-case-eit, valamint a hozzájuk szükséges adatfolyamot. A Felhasználók kétfajta szinten tudnak kapcsolatba lépni a rendszerrel.
-  * Bejelentkezés nélkül CAFF fájlokat tudnak megtekinteni, keresni, letölteni. Logikai asset-nek számítanak a CAFF fájlok, hogy a felhasználók ezeket eredeti, támadás által nem módosított állapotukban meg tudják tekinteni. Az előnézet, letöltés, keresés funkciókat a **Webszerver komponens** a **CAFF-kezelő komponenssel** közösen tölti be.
+  * Bejelentkezés nélkül CAFF fájlokat tudnak megtekinteni és keresni. Logikai asset-nek számítanak a CAFF fájlok, hogy a felhasználók ezeket eredeti, támadás által nem módosított állapotukban meg tudják tekinteni. Az előnézet, letöltés, keresés funkciókat a **Webszerver komponens** a **CAFF-kezelő komponenssel** közösen tölti be.
   * A többi funkció (megjegyzés írása, CAFF feltöltése) bejelentkezéshez kötött. Az első bejelentkezést regisztráció előzi meg, melyet a Webszerver a **Felhasználói adatkezelővel** bonyolít le. A regisztráció során felhasználói adatok keletkeznek, melyeket az *Adminisztrátor* később törölhet. Ezen funkciókra külön logikai komponensek szükségesek. A Webszerver kéréssel fordul az **Autentikációs komponens** felé, mely a Felhasználói adatkezelővel együttműködve végzi a felhasználó bejelentkeztetését. A Felhasználói adatkezelő a **Felhasználói adatok adatbázisából** való olvasással azonosítja a felhasználót, illetve ezen végez írási (módosító) műveleteket új felhasználó regisztrációjához, illetve törléséhez.
   * A szintén logikai asset-nek számító CAFF fájlok a **Fájlrendszeren** kerülnek tárolásra. A hozzájuk való hozzáférést a CAFF-kezelő komponens, valamint az előnézet céljából a **CAFF-parser** biztosítja. Utóbbi a CAFF feltöltésnél a fájl helyességének ellenőrzését is végzi.
   * Az Adminisztrátor olyan speciális felhasználó, mely külön jogosultsági körrel rendelkezik. Így logikailag szükség van egy **Hozzáférésvédelmi komponensre** is. Ez a komponens együttműködik a Felhasználói adatkezelővel (*Felhasználó törlése* funkció) és a CAFF-kezelővel (*CAFF névmódosítás*, *Megjegyzés törlés*, *CAFF törlés* funkciók). Utóbbi 2 kéréseket intéz a Hozzáférésvédelmi komponenshez, hogy az adott tevékenység engedélyezhető-e. A Hozzáférésvédelmi komponens az aktuális felhasználó jogosultsági körét a Felhasználói adatkezelőtől kérdezi le.
