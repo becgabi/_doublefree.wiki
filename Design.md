@@ -1,4 +1,4 @@
-Felhasználási szcenáriók - Gábor:
+# Felhasználási szcenáriók - Gábor:
 
 < insert use case diagram here >
 
@@ -125,7 +125,7 @@ Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevék�
 Az adminisztátor nem módosíthatja felhasználók kommentjeit vagy adatait. Ezt a backend megfelelő endpointjainak hiányával oldjuk meg, ezek a funkciók távolról nem elérhetőek.
 
 
-# Architektúra tervek - ???
+# Architektúra tervek
 
 < komponens diagram tök hasonló >
 
