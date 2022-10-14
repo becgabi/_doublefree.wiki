@@ -163,10 +163,6 @@ A CAFF-ok megtekintésére és böngészésére egészen sok lehetősége van a 
 
 ![Előnézet](https://user-images.githubusercontent.com/43002846/195920961-139c2f7d-de86-4d96-aad5-49ecee0b6e3f.png)
 
-**Egy adott CAFF letöltése**:
-
-![04 Letöltés](https://user-images.githubusercontent.com/43002846/195826857-a68a388c-0210-41d1-aa98-617e45dcc179.png)
-
 Illetve a CAFF-ok közötti böngészés, illetve keresés:
 
 ![Keresés](https://user-images.githubusercontent.com/43002846/195921131-47b9f2eb-c7ae-4cae-86b6-40f2b9728092.png)
@@ -179,6 +175,10 @@ Az egyszerűség kedvéért az alábbi ábrákon szimpla feltételként jelenít
 
 ![Feltöltés](https://user-images.githubusercontent.com/43002846/195921233-ddb472e9-37cd-4f52-abfe-4a5287a704fe.png)
 ![Kommentelés](https://user-images.githubusercontent.com/43002846/195921434-a2cd0fbc-6835-4c27-815a-ee3ca191ab7c.png)
+
+A CAFF-ok letöltése a vásárlási lépés miatt kötelezően authentikációhoz kötött. A különféle esetek az alábbi diagramon láthatóak:
+
+![Letöltés](https://user-images.githubusercontent.com/43002846/195923649-d53b7b41-056c-42da-b1ee-f2c60be2237c.png)
 
 A fenti funkciókon felül az adminisztrátor képes néhány egyéb cselekvésre, ezek láthatóak alább.
 
