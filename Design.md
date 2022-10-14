@@ -2,9 +2,7 @@
 
 ![Use case-ek](https://user-images.githubusercontent.com/43002846/195886921-597363ff-e8e1-407e-9a5d-a791526b9827.png)
 
-< insert szöveges megfogalmazás here >
-
-A feltöltött CAFF-nak neve van, ami alapján lehet keresni.
+A fenti ábrán láthatóak a felahasználók és adminisztrátok által végezhető funkciók.
 
 # Biztonsági követelmények és célok
 
@@ -154,7 +152,7 @@ A Webszerver és az Autentikációs komponens proxy funkciót töltenek be, ezé
 
 ## A rendszer viselkedése
 
-Ebben a részben először az alap felhasználói use case-ekre mutatunk lehetséges lefolyásokat (informális) szekvenciadiagramok formájában, majd bemutatjuk az adminisztrátori funkciókat is.
+Ebben a részben először az alap felhasználói use case-ekre mutatunk lehetséges lefolyásokat (informális) szekvenciadiagramok formájában, majd bemutatjuk az adminisztrátori funkciókat is. A lent látható diagramokon az átláthatóság kedvéért nem jelenítettük meg a rendszer interfészét képező webszervert, mint proxyt.
 
 A rendszerben több funkció csak regisztráció, illetve bejelentkezés után érhető el. Ezen két folyamat lehetséges módja látható a következő kettő ábrán:
 
@@ -163,7 +161,7 @@ A rendszerben több funkció csak regisztráció, illetve bejelentkezés után �
 
 A CAFF-ok megtekintésére és böngészésére egészen sok lehetősége van a felhasználónak. Bejelentkezés nélkül elérhető például egy adott CAFF előnézetének és kommentjeinek megtekintése:
 
-![03 Előnézet](https://user-images.githubusercontent.com/43002846/195826839-c1bff8c8-a438-4934-986e-3b71eff2c5a9.png)
+![03 Előnézet](https://user-images.githubusercontent.com/43002846/195920159-73a63004-d918-4ef1-84bd-19e84d4c301e.png)
 
 Egy adott CAFF letöltése:
 
@@ -171,9 +169,9 @@ Egy adott CAFF letöltése:
 
 Illetve a CAFF-ok közötti böngészés, illetve keresés:
 
-![05 Keresés](https://user-images.githubusercontent.com/43002846/195826888-8b11459a-a1b4-48fc-9475-d4a838eff030.png)
+![05 Keresés](https://user-images.githubusercontent.com/43002846/195919879-b9963649-2be5-4ef0-b3ca-c2faa08a90ad.png)
 
-Ezeknél a funkcióknál, mivel a rendszerben állapotváltozás nem történik, illetve a felhasználónak be sem kell jelentkeznie, **nincs kifejezett értelme naplózni a kéréseket**.
+Ezeknél a funkcióknál, mivel a rendszerben állapotváltozás nem történik, illetve a felhasználónak be sem kell jelentkeznie, a kérések végbemenetele anonim felhasználó névvel kerül naplózásra.
 
 Több funkció viszont csak bejelentkezés után érhető el, nagyrészt azért, mert a szerver állapotát módosítani lehet velük. Így ezeknél a funkcióknál kifejezetten fontos a releváns események naplózása.
 
