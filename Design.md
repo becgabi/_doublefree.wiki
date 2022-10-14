@@ -22,7 +22,7 @@ A biztonsági követelményeket a CIA és AAA betűszavak elemei mentén vizsgá
 - Elérhetőség:
     - Bármikor fel lehet tölteni CAFF fájlokat.
     - Bármikor lehet feltöltött fájlokhoz megjegyzést fűzni.
-    - Az adminisztrációk számára a rendszer mindig elérhető kell legyen. Ez megvalósulhat akár fizikailag is, hogy hozzáférnek a szervert futtató géphez.
+    - Az adminisztrátorok számára a rendszer mindig elérhető kell legyen. Ez megvalósulhat akár fizikailag is, hogy hozzáférnek a szervert futtató géphez.
 
 - Authentikáció
     - A felhasználó bizonyos funkciókat csak bejelentkezés után érhet el, ezen funkciók az authorizációnál vannak részletezve.
