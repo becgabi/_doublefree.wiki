@@ -131,5 +131,41 @@ Az adminisztátor nem módosíthatja felhasználók kommentjeit vagy adatait. Ez
 
 < egyes funkciók leírása egy-két mondatban, lásd gyak >
 
+## A rendszer viselkedése
+
+Ebben a részben először az alap felhasználói use case-ekre mutatunk lehetséges lefolyásokat (informális) szekvenciadiagramok formájában, majd bemutatjuk az adminisztrátori funkciókat is.
+
+A rendszerben több funkció csak regisztráció, illetve bejelentkezés után érhető el. Ezen két folyamat lehetséges módja látható a következő kettő ábrán:
+
+![01 Regisztráció](https://user-images.githubusercontent.com/43002846/195826643-e86b6823-a44b-433f-bfe8-cea433e3e3b0.png)
+![02 Bejelentkezés](https://user-images.githubusercontent.com/43002846/195826764-7ea507a8-4dcd-42b1-8de9-be6f66ef2cfa.png)
+
+A CAFF-ok megtekintésére és böngészésére egészen sok lehetősége van a felhasználónak. Bejelentkezés nélkül elérhető például egy adott CAFF előnézetének és kommentjeinek megtekintése:
+
+![03 Előnézet](https://user-images.githubusercontent.com/43002846/195826839-c1bff8c8-a438-4934-986e-3b71eff2c5a9.png)
+
+Egy adott CAFF letöltése:
+
+![04 Letöltés](https://user-images.githubusercontent.com/43002846/195826857-a68a388c-0210-41d1-aa98-617e45dcc179.png)
+
+Illetve a CAFF-ok közötti böngészés, illetve keresés:
+
+![05 Keresés](https://user-images.githubusercontent.com/43002846/195826888-8b11459a-a1b4-48fc-9475-d4a838eff030.png)
+
+Ezeknél a funkcióknál, mivel a rendszerben állapotváltozás nem történik, illetve a felhasználónak be sem kell jelentkeznie, **nincs kifejezett értelme naplózni a kéréseket**.
+
+Több funkció viszont csak bejelentkezés után érhető el, nagyrészt azért, mert a szerver állapotát módosítani lehet velük. Így ezeknél a funkcióknál kifejezetten fontos a releváns események naplózása.
+
+Az egyszerűség kedvéért az alábbi ábrákon szimpla feltételként jelenítjük meg azt, hogy a felhasználó jelenleg authentikált-e, vagy sem. Nyilván az authentikáció a fentebb bemutatott módon tud megtörténni.
+
+![06 Feltöltés](https://user-images.githubusercontent.com/43002846/195826923-7c0d9dbe-70d9-4459-a484-34fd7cd0eae6.png)
+![07 Kommentelés](https://user-images.githubusercontent.com/43002846/195826940-67d19bee-9f10-43b2-a72c-f34a4272523e.png)
+
+
+A fenti funkciókon felül az adminisztrátor képes néhány egyéb cselekvésre, ezek láthatóak alább.
+
+
+
+
 
 
