@@ -65,7 +65,7 @@ A logikai asset-ek megállapításához a biztonsági követelmények figyelembe
 
 Rendszer adatfolyam ábrája:
 
-< 4. ábra 1:1-ben, csak tárgyak helyett CAFF-ok vannak, és az idő itt nem kell - Gábor >
+![Doublefree Diagram-Rendszer adatfolyam ábra](https://user-images.githubusercontent.com/53569284/195892677-8e6d9ceb-931a-4234-b33a-0360a1fa888a.png)
 
 ## Támadó modell kidolgozása és ezek kezelése
 
@@ -94,12 +94,16 @@ Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevék�
         - Védekezés => minden kérés validálása, kötelező authorizáció a módosító műveletek előtt.
     - Rosszándékú CAFF feltöltése.
         - Védekezés => Parser megfelelően hibát dob.
+    - CAFF árának módosítása.
+        - Védekezés => minden kérés validálása, kötelező authorizáció a módosító műveletek előtt.
 - Repudiation:
     - Felhasználó le tudja tagadni, hogy valamilyen tevékenységet végzett => olyan logolási módszer, ami nem módosítható, még admin által sem.
 - Information disclosure:
     - Titkos adat a felhasználók jelszava
         - Az adminisztrátor jelszava kiemelten fontos, mert a rendszerhez teljes hozzáférést tesz lehetővé.
         - Védekezés => A szerver sosem küldhet ki jelszót. Az authentikációnál a kliens küldi el a szervernek az azonosításhoz szükséges adatokat, és a szerver egy azonosító JWT-t küld válaszul.
+   - CAFF fájl letöltése fizetés vagy bejelentkezés nélkül
+       - Védekezés => minden kérés validálása, kötelező authorizáció a művelet előtt.
 - Denial of service:
     - A rendszer határán kívül van, nem foglalkozunk azzal, hogy esetleg célzott terheléses támadásnak leszünk kitéve.
     - Size limitet szabunk a maximum CAFF méretre, és a timeout-ot felhasználó által indított kérésekre. 
@@ -115,6 +119,7 @@ Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevék�
     - más felhasználó munkamenetének eltérítése
     - authentikáció vagy authorizáció megkerülése
     - szerver oldali logika megakasztása, ezzel a rendszer használhatalanná tétele
+    - CAFF letöltése fizetés nélkül
     - valószínűség: *közepes*, okozott kár: *nagy*
 - Rosszul formázott CAFF feltöltése
     - parancs injektálás, memóriakorrupció
@@ -124,14 +129,28 @@ Az első 2 kategórával foglalkozunk: az adminisztrátor rosszindulatú tevék�
     - XSS, session hijacking, credential theft
     - valószínűség: *közepes*, okozott kár: *nagy*
 
-Az adminisztátor nem módosíthatja felhasználók kommentjeit vagy adatait. Ezt a backend megfelelő endpointjainak hiányával oldjuk meg, ezek a funkciók távolról nem elérhetőek.
+Az adminisztátor nem módosíthatja felhasználók kommentjeit vagy adatait, illetve a CAFF fájlok árait sem. Ezt a backend megfelelő endpointjainak hiányával oldjuk meg, ezek a funkciók távolról nem elérhetőek.
 
 
 # Architektúra tervek
 
-< komponens diagram tök hasonló >
+![Doublefree Diagram-Komponens diagram](https://user-images.githubusercontent.com/53569284/195896288-d24da3f6-e6f5-40e8-a2fa-994d47f42a82.png)
 
-< egyes funkciók leírása egy-két mondatban, lásd gyak >
+A Webszerver és az Autentikációs komponens proxy funkciót töltenek be, ezért az ábrán való feltüntetésüket hanyagoltuk.
+
+- **Bejelentkezés nélküli funkciók**: 
+    - Felhasználói fiók létrehozása
+    - CAFF keresés
+    - CAFF megjelenítés
+- **Felhasználói bejelentkezést igénylő funkciók**: 
+    - CAFF feltöltés
+    - CAFF letöltés
+    - Megjegyzés írása
+- **Adminisztrátori bejelentkezést igénylő funkciók**: 
+    - CAFF törlés
+    - CAFF módosítás
+    - Felhasználó törlés
+    - Megjegyzés törlés
 
 ## A rendszer viselkedése
 
