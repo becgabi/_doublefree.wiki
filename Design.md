@@ -164,6 +164,10 @@ Az egyszerűség kedvéért az alábbi ábrákon szimpla feltételként jelenít
 
 A fenti funkciókon felül az adminisztrátor képes néhány egyéb cselekvésre, ezek láthatóak alább.
 
+![08 CAFF törlés](https://user-images.githubusercontent.com/43002846/195828621-f362cd67-bd76-426a-b7c3-56d8b1647be9.png)
+![09 CAFF módosítás](https://user-images.githubusercontent.com/43002846/195828627-41d079c6-c734-4ea2-85f7-92d083d65c99.png)
+![10 Komment törlés](https://user-images.githubusercontent.com/43002846/195828641-7d445f5c-ae92-4f4a-b57b-f359598c39f7.png)
+![11 Felhasználó törlés](https://user-images.githubusercontent.com/43002846/195828655-c0fd9f24-c8fb-4458-aeb8-8ec31b4649da.png)
 
 
 
