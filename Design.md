@@ -197,7 +197,7 @@ Ellenőrizni fogjuk, hogy a dokumentumban fentebb felsorolt use case-ek és funk
 
 ## Biztonsági tesztelés
 
-Az alkalmazás egyes részeit már fejlesztés közben is különféle módokon ellenőrizni fogjuk, legyen ez statikus ellenőrzés, dinamikus ellenőrzés, vagy változatos best practice-ek követése.
+Az alkalmazás egyes részeit fejlesztés közben is különféle módokon ellenőrizni fogjuk, legyen ez statikus ellenőrzés, dinamikus ellenőrzés, vagy változatos best practice-ek követése.
 
 ### Coding Standard
 
