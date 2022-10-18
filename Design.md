@@ -211,7 +211,7 @@ A statikus elemzést manuálisan, és automatikusan, megfelelő eszközök segí
 
 Minden kódrészletnél egymást fogjuk reviewelni, azaz kommit esetén minden kódot át fog vizsgálni legalább egy olyan ember, aki az adott kódrészlettel nem foglalkozott.
 
-Ezen felül a SonarQube eszközkészletét fogjuk alkalmazni az automatikus kódátvizsgálásra.
+Ezen felül a SonarQube eszközkészletét fogjuk alkalmazni az automatikus kódátvizsgálásra. Azért döntöttünk emellett, mert rendkívül sok hibát lefed a CWE által felsorolt fő sebezhetőségek közül, így a coding standard követésének kikényszerítését nagyrészt automatikus eszközökre tudjuk bízni.
 
 ### CAFF parser dinamikus tesztelése
 
@@ -219,7 +219,9 @@ A C++, mint nyelv, használatával rendkívül sok módon tudunk különféle s�
 
 A fejlesztés során folyamatosan alkalmazni fogjuk a Valgrind eszközt a hibás memóriaelérések és memóriaszivárgások elkerülésére.
 
-Az inputok tesztelésére pedig a Google AFL eszközét (American Fuzzy Lop) fogjuk használni, ami különféle inputok fuzzolásával képes különféle hibás inputokat generálni, és azzal az alkalmazást dinamikusan tesztelni.
+Az inputok tesztelésére pedig a Google AFL eszközét (American Fuzzy Lop) fogjuk használni, ami különféle inputok fuzzolásával képes változatos hibás inputokat generálni, és azzal az alkalmazást dinamikusan tesztelni.
+
+Ezen felül különféle inputokkal manuálisan is tesztelni fogjuk a parsert a fejlesztés közben, így ellenőrizve az egyes funkciókat.
 
 
 
