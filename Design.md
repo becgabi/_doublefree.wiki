@@ -201,7 +201,7 @@ Az alkalmazás egyes részeit fejlesztés közben is különféle módokon ellen
 
 ### Coding Standard
 
-A projektben több programozási nyelvet is felhasználunk: a backend Spring Boot alapú, a parser C++-ban íródik, a frontend pedig JavaScriptre és Angularra épül, így fontos, hogy mindegyik nyelvnél figyeljünk a megfelelő best practice-ek és formázási javaslatok követésére.
+A projektben több programozási nyelvet is felhasználunk: a backend egy kotlin alapú Spring Boot alkalmazás, a parser C++-ban íródik, a frontend pedig egy TypeScript alapú Angularra épülő app, így fontos, hogy mindegyik nyelvnél figyeljünk a megfelelő best practice-ek és formázási javaslatok követésére.
 
 Annak érdekében, hogy minél több hibalehetőséget elkerüljünk, és a hibákat észrevegyük, a [CWE](https://cwe.mitre.org/index.html) által alkotott biztonsági rések listáját fogjuk használni, az alkalmazást az ebben felsorolt szempontok szerint is át fogjuk vizsgálni.
 
