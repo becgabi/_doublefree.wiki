@@ -187,6 +187,40 @@ A fenti funkciókon felül az adminisztrátor képes néhány egyéb cselekvésr
 ![Komment törlése](https://user-images.githubusercontent.com/43002846/195921835-76ac08ed-e311-48d4-a41f-862faa6a1c77.png)
 ![Felhasználó törlése](https://user-images.githubusercontent.com/43002846/195921959-0aa2a50b-f7da-4c4a-bf04-0cca32ca63f0.png)
 
+# Tesztelési tervek
+
+## Funkcionális Tesztelés
+
+A funkcionális követelmények ellenőrzését egyszerűen kézzel fogjuk végezni, a webes felületen keresztül.
+
+Ellenőrizni fogjuk, hogy a dokumentumban fentebb felsorolt use case-ek és funkcionális követelmények megfelelően meg vannak-e valósítva az alkalmazásban, ezeket a felhasználó megfelelően el tudja-e érni, és pontosan csak ezeket tudja elérni (vagyis ellenőrizni fogjuk, hogy a jogosultságok kezelése megfelelően van-e beállítva, illetéktelenül nem lehet hozzáférni adott jogot igénylő funkcióhoz).
+
+## Biztonsági tesztelés
+
+Az alkalmazás egyes részeit már fejlesztés közben is különféle módokon ellenőrizni fogjuk, legyen ez statikus ellenőrzés, dinamikus ellenőrzés, vagy változatos best practice-ek követése.
+
+### Coding Standard
+
+A projektben több programozási nyelvet is felhasználunk: a backend Spring Boot alapú, a parser C++-ban íródik, a frontend pedig JavaScriptre és Angularra épül, így fontos, hogy mindegyik nyelvnél figyeljünk a megfelelő best practice-ek és formázási javaslatok követésére.
+
+Annak érdekében, hogy minél több hibalehetőséget elkerüljünk, és a hibákat észrevegyük, a [CWE](https://cwe.mitre.org/index.html) által alkotott biztonsági rések listáját fogjuk használni, az alkalmazást az ebben felsorolt szempontok szerint is át fogjuk vizsgálni.
+
+### Statikus elemzés
+
+A statikus elemzést manuálisan, és automatikusan, megfelelő eszközök segítségével is rendszeresen végrehajtjuk.
+
+Minden kódrészletnél egymást fogjuk reviewelni, azaz kommit esetén minden kódot át fog vizsgálni legalább egy olyan ember, aki az adott kódrészlettel nem foglalkozott.
+
+Ezen felül a SonarQube eszközkészletét fogjuk alkalmazni az automatikus kódátvizsgálásra.
+
+### CAFF parser dinamikus tesztelése
+
+A C++, mint nyelv, használatával rendkívül sok módon tudunk különféle súlyosságú hibákat véteni, így a fenti statikus elemzésen felül fontos a különböző valid és invalid inputokon való tesztelése is a kész alkalmazásnak.
+
+A fejlesztés során folyamatosan alkalmazni fogjuk a Valgrind eszközt a hibás memóriaelérések és memóriaszivárgások elkerülésére.
+
+Az inputok tesztelésére pedig a Google AFL eszközét (American Fuzzy Lop) fogjuk használni, ami különféle inputok fuzzolásával képes különféle hibás inputokat generálni, és azzal az alkalmazást dinamikusan tesztelni.
+
 
 
 
