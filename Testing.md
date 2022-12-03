@@ -20,7 +20,7 @@ Azt, hogy normál működés közben minden eset le van-e megfelelően kezelve, 
 
 ### Dinamikus ellenőrzés:
 
-A parser dimanikus teszteléséhez bementi fájlként egy rövid minta CAFF fájlt készítettünk. A CAFF 2 10×10 pixelből álló CIFF-ből állt, melyek csak fekete és fehér pixeleket tartalmaztak.
+A parser dimanikus teszteléséhez bementi fájlként egy rövid minta CAFF fájlt készítettünk. A CAFF két 10×10 pixelből álló CIFF-ből állt, melyek csak fekete és fehér pixeleket tartalmaztak.
 
 Az általunk végzett dinamikus tesztelés egyik módja manuális tesztelés volt. Ebben a bemenet kézzel való módosításával, bitflipekkel, érvénytelen értékek megadásával teszteltük, hogy a parser megfelelően viselkedik-e, jól kezeli-e a hibákat. Egy olyan fájlt is előállítottunk, melyben a feladatkiírók által megadott mintafájllal ellentétes bájtorrendben szerepelnek az értékek. Tesztjeink azt mutatták, hogy a parser program megfelelően kezeli le az érvénytelen értékeket, és big valamint little endian bementeken is jól működik.
 
