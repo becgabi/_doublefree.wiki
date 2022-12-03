@@ -18,7 +18,13 @@ A parsert, mivel C++-ban írtuk, rendkívül alaposan kellett tesztelnünk. Erre
 
 Azt, hogy normál működés közben minden eset le van-e megfelelően kezelve, nem futunk-e memóriahibára, illetve mindent felszabadítunk-e, a valgrinddal teszteltük különféle CAFF fájl bemeneteken. Az eszközzel a futás alatti érvénytelen memória elérések számát, a fel nem szabadított memória méretét, és az egyéb esetleges hibák számát is látjuk. Mire a parsert beadtuk, az eszköz az általunk használt bemenetekre nem talált semmiféle hibát.
 
-### Dinamikus ellenőrzés: `<todo>`
+### Dinamikus ellenőrzés:
+
+A parser dimanikus teszteléséhez bementi fájlként egy rövid minta CAFF fájlt készítettünk. A CAFF 2 10×10 pixelből álló CIFF-ből állt, melyek csak fekete és fehér pixeleket tartalmaztak.
+
+Az általunk végzett dinamikus tesztelés egyik módja manuális tesztelés volt. Ebben a bemenet kézzel való módosításával, bitflipekkel, érvénytelen értékek megadásával teszteltük, hogy a parser megfelelően viselkedik-e, jól kezeli-e a hibákat. Egy olyan fájlt is előállítottunk, melyben a feladatkiírók által megadott mintafájllal ellentétes bájtorrendben szerepelnek az értékek. Tesztjeink azt mutatták, hogy a parser program megfelelően kezeli le az érvénytelen értékeket, és big valamint little endian bementeken is jól működik.
+
+A dinamikus tesztelés másik útja fuzzing volt. Az automatikus fuzz-oláshoz az Amrican Fuzzy Lop (AFL) eszközt használtuk, bemenetként a fenti CAFF fájlt használva. A teszt segítségével sikerült azonosítanunk és javítanunk extrém értékekből származó hibákat, melyeket a CAFF egyes blokkméreteire vonatkozó limitekkel orvosoltunk. A végleges parser-en végzett fuzzing teszt 21 napos kumulatív futtatás után (23 fuzzer instance-t használva) nem azonosított további crash-eket, problémákat az alkalmazásban.
 
 ## Backend
 
