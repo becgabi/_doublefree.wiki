@@ -52,9 +52,9 @@ A Springben írt backend réteget többféleképpen is ellenőriztük.
 
 ### Dinamikus ellenőrzés: integrációs tesztek
 
-<p align="justify">Az alkalmazás logikáját a megjelenítési réteggel együtt, a rendszert egyben vizsgálva is ellenőriztük. A Spring által biztosított MockMvc nyújtotta lehetőségek egyszerűvé tették a különféle endpointok hívását, tesztelését, illetve könnyen meg tudtuk oldani azt is, hogy az egyes tesztekhez sample mock usereket használjon a rendszer, ezzel szimulálva a bejelentkezett felhasználót, illetve adminisztrátort. Az integrációs tesztekből összesen 25 teszteset készült, melyek kivétel nélkül sikeresek voltak. A teszteseteket beszédes névvel láttuk el, nevük az általuk lefedett, tesztelni célzott viselkedésre utal. A tesztesetek listáját az alábbi ábra mutatja.</p>
+<p align="justify">Az alkalmazás logikáját a megjelenítési réteggel együtt, a rendszert egyben vizsgálva is ellenőriztük. A Spring által biztosított MockMvc nyújtotta lehetőségek egyszerűvé tették a különféle endpointok hívását, tesztelését, illetve könnyen meg tudtuk oldani azt is, hogy az egyes tesztekhez sample mock usereket használjon a rendszer, ezzel szimulálva a bejelentkezett felhasználót, illetve adminisztrátort. Az integrációs tesztekből összesen 32 teszteset készült, melyek kivétel nélkül sikeresek voltak. A teszteseteket beszédes névvel láttuk el, nevük az általuk lefedett, tesztelni célzott viselkedésre utal. A tesztesetek listáját az alábbi ábra mutatja.</p>
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/53569284/205514820-8d5d7170-1241-467f-a41c-3b54ec56b398.png">
+  <img src="https://user-images.githubusercontent.com/53569284/205517428-d5f745eb-d314-45c7-a216-d839b87750fc.png">
 </p>
 
