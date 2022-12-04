@@ -42,7 +42,7 @@ A Springben írt backend réteget többféleképpen is ellenőriztük.
 
 ### Dinamikus ellenőrzés: unit tesztek
 
-<p align="justify"> Annak érdekében, hogy biztonsággal állíthassuk, hogy a felhasználókezelést megfelelően oldottuk meg, és nem lehet a frontend logikát kikerülve illetéktelen kéréseket végrehajtani, teszteltük a backenden az egyes endpointok és service osztályok logikáját. Erre JUnit unit teszteket alkalmaztunk, a Spring kiegészítéseit használva, amikkel mind az üzleti logikai, mind a megjelenítési réteg függvényei remekül tesztelhetők. Összesen 12 db unit teszt készült, melyből mindegyik sikeresen lefutott. A teszteseteket beszédes névvel láttuk el. A tesztesetek listáját az alábbi ábra mutatja.</p>
+<p align="justify"> Annak érdekében, hogy biztonsággal állíthassuk, hogy a felhasználókezelést megfelelően oldottuk meg, és nem lehet a frontend logikát kikerülve illetéktelen kéréseket végrehajtani, teszteltük a backenden az egyes endpointok és service osztályok logikáját. Erre JUnit unit teszteket alkalmaztunk, a Spring kiegészítéseit használva, amikkel mind az üzleti logikai, mind a megjelenítési réteg függvényei remekül tesztelhetők. Összesen 12 db unit teszt készült, melyből mindegyik sikeresen lefutott. A teszteseteket beszédes névvel láttuk el, nevük az általuk lefedett, tesztelni célzott viselkedésre utal. A tesztesetek listáját az alábbi ábra mutatja.</p>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/53569284/205514722-076fd052-5a65-4f60-8c95-0e895f207764.png">
@@ -52,7 +52,7 @@ A Springben írt backend réteget többféleképpen is ellenőriztük.
 
 ### Dinamikus ellenőrzés: integrációs tesztek
 
-<p align="justify">Az alkalmazás logikáját a megjelenítési réteggel együtt, a rendszert egyben vizsgálva is ellenőriztük. A Spring által biztosított MockMvc nyújtotta lehetőségek egyszerűvé tették a különféle endpointok hívását, tesztelését, illetve könnyen meg tudtuk oldani azt is, hogy az egyes tesztekhez sample mock usereket használjon a rendszer, ezzel szimulálva a bejelentkezett felhasználót, illetve adminisztrátort. Az integrációs tesztekből összesen 25 teszteset készült, melyek kivétel nélkül sikeresek voltak. A teszteseteket beszédes névvel láttuk el. A tesztesetek listáját az alábbi ábra mutatja.</p>
+<p align="justify">Az alkalmazás logikáját a megjelenítési réteggel együtt, a rendszert egyben vizsgálva is ellenőriztük. A Spring által biztosított MockMvc nyújtotta lehetőségek egyszerűvé tették a különféle endpointok hívását, tesztelését, illetve könnyen meg tudtuk oldani azt is, hogy az egyes tesztekhez sample mock usereket használjon a rendszer, ezzel szimulálva a bejelentkezett felhasználót, illetve adminisztrátort. Az integrációs tesztekből összesen 25 teszteset készült, melyek kivétel nélkül sikeresek voltak. A teszteseteket beszédes névvel láttuk el, nevük az általuk lefedett, tesztelni célzott viselkedésre utal. A tesztesetek listáját az alábbi ábra mutatja.</p>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/53569284/205514820-8d5d7170-1241-467f-a41c-3b54ec56b398.png">
