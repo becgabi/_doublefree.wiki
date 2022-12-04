@@ -28,9 +28,16 @@ A dinamikus tesztelés másik útja fuzzing volt. Az automatikus fuzz-oláshoz a
 
 ## Backend
 
-A Springben írt backend réteget többféleképpen is ellenőriztük. `<todo>`
+A Springben írt backend réteget többféleképpen is ellenőriztük.
 
-### Statikus ellenőrzés: `<todo>`
+### Statikus ellenőrzés: SonarQube
+
+A backend statikus ellenőrzését a SonarQube eszközzel végeztük, mely a forráskód megbízhatóságát, minőségét fenntarthatóságát és sérülékenységét automatikusan ellenőrzi. A biztonsági ellenőrzés során a Common Weakness Enumeration (CWE™), a SANS Top 25 és a Open Web Application Security Project (OWASP) Top 10 leggyakoribb biztonsági sérülékenységeket összeszedő listákat használja fel.
+
+A statikus teszt segítségével sikerült a kódban maradt code-smell javítása. A szoftver végleges változatára a teszt nem talált semmilyen megbízhatóságra, fenntarthatóságra utaló problémát, és egy sérülékenységet sem. Mint a négy vizsgált kategóriából (Reliability, Security, Security Review, Maintanability) „A” értékelést ért el. A teszt eredményeit az alábbi ábra is mutatja.
+
+![image](https://user-images.githubusercontent.com/53569284/205514219-bbc4598f-03bb-4a36-b7d7-f7816b0b7ab1.png)
+
 
 ### Dinamikus ellenőrzés: unit tesztek
 
