@@ -35,3 +35,7 @@ A Springben írt backend réteget többféleképpen is ellenőriztük. `<todo>`
 ### Dinamikus ellenőrzés: unit tesztek
 
 Annak érdekében, hogy biztonsággal állíthassuk, hogy a felhasználókezelést megfelelően oldottuk meg, és nem lehet a frontend logikát kikerülve illetéktelen kéréseket végrehajtani, teszteltük a backenden az egyes endpointok és service osztályok logikáját. Erre JUnit unit teszteket alkalmaztunk, a Spring kiegészítéseit használva, amikkel mind az üzleti logikai, mind a megjelenítési réteg függvényei remekül tesztelhetők.
+
+### Dinamikus ellenőrzés: integrációs tesztek
+
+Az alkalmazás logikáját a megjelenítési réteggel együtt, a rendszert egyben vizsgálva is ellenőriztük. A Spring által biztosított MockMvc nyújtotta lehetőségek egyszerűvé tették a különféle endpointok hívását, tesztelését, illetve könnyen meg tudtuk oldani azt is, hogy az egyes tesztekhez sample mock usereket használjon a rendszer, ezzel szimulálva a bejelentkezett felhasználót, illetve adminisztrátort.
