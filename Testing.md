@@ -14,7 +14,7 @@ A frontendhez alapvetően nem készítettünk automata teszteket, az egyes funkc
 
 A parsert, mivel C++-ban írtuk, rendkívül alaposan kellett tesztelnünk. Erre több különféle tesztelési technikát is alkalmaztunk.
 
-### Dinamikus ellenőrzés: Valgrind
+### Valgrind
 
 Azt, hogy normál működés közben minden eset le van-e megfelelően kezelve, nem futunk-e memóriahibára, illetve mindent felszabadítunk-e, a valgrinddal teszteltük különféle CAFF fájl bemeneteken. Az eszközzel a futás alatti érvénytelen memória elérések számát, a fel nem szabadított memória méretét, és az egyéb esetleges hibák számát is látjuk. Mire a parsert beadtuk, az eszköz az általunk használt bemenetekre nem talált semmiféle hibát.
 
